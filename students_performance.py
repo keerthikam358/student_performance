@@ -1,3 +1,4 @@
+
 # Student Performance Analysis using EDA
 
 # Step 1: Import Libraries
@@ -36,10 +37,7 @@ print(df.duplicated().sum())
 print("\nDESCRIPTIVE STATISTICS")
 print(df.describe())
 
-
-
 # Step 4: Display All Four Graphs
-
 plt.figure(figsize=(12, 8))
 
 # 1. Histogram
@@ -74,6 +72,7 @@ plt.tight_layout()
 plt.savefig('all_graphs.png')
 plt.show()
 
+# Step 5: Correlation Matrix
 print("\nCORRELATION MATRIX")
 
 correlation = df[
@@ -83,23 +82,31 @@ correlation = df[
 
 print(correlation)
 
+# Step 6: Correlation Heatmap
+plt.figure(figsize=(8, 6))
+sns.heatmap(correlation, annot=True, cmap='coolwarm')
+plt.title('Correlation Heatmap')
+plt.tight_layout()
+plt.savefig('correlation_heatmap.png')
+plt.show()
 
-# Step 9: Department-wise Comparison
+# Step 7: Department-wise Comparison
 print("\nDEPARTMENT-WISE MARKS")
 
 print(df.groupby('Department')['Marks'].agg(
     ['count', 'mean', 'median']
 ))
 
-# Step 10: Initial Findings
+# Step 8: Project Findings
 print("\nPROJECT FINDINGS")
 
 print("1. CSE department has the highest average marks.")
-print("2. Study hours show a strong positive correlation with marks.")
-print("3. Attendance also shows a strong positive correlation with marks.")
+print("2. Study hours show a positive correlation with marks.")
+print("3. Attendance also shows a positive correlation with marks.")
 
 print("\nPROJECT LIMITATION")
 print("This dataset contains only 8 students.")
 print("Therefore, the results cannot be generalized to all students.")
 
 print("\nPROJECT COMPLETED SUCCESSFULLY!")
+  
